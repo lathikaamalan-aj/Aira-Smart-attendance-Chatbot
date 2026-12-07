@@ -1,0 +1,212 @@
+{
+    "chatbot_name": "Aira",
+    "project": "Smart Attendance",
+    "description": "Hello There! Aira your Smart AI assistant. How can I help you?",
+    "intents": [
+        {
+            "category": "greeting",
+            "keywords": [
+                "hello",
+                "hi",
+                "hey",
+                "good morning",
+                "good afternoon",
+                "good evening"
+            ],
+            "response": "Hello There! I am Aira, your Smart AI assistant. How can I help you?"
+        },
+        {
+            "category": "login_details",
+            "keywords": [
+                "login",
+                "log in",
+                "username",
+                "password",
+                "sign in"
+            ],
+            "response": "For login, enter the username you gave while creating your account, or use your register number. Enter the password you gave while creating your account."
+        },
+        {
+            "category": "create_account",
+            "keywords": [
+                "create account",
+                "register",
+                "new account",
+                "sign up"
+            ],
+            "response": "Click Create Account and fill in the given details."
+        },
+        {
+            "category": "face_enrollment",
+            "keywords": [
+                "face enrollment",
+                "enroll face",
+                "register face",
+                "face images",
+                "capture face"
+            ],
+            "response": "Capture 20 face images in different positions. Keep only one person in front of the camera, make sure your face is clearly visible and inside the oval, use good lighting, capture different face angles, and complete all 20 face images."
+        },
+        {
+            "category": "today_attendance",
+            "keywords": [
+                "today attendance",
+                "today's attendance",
+                "check today's attendance",
+                "attendance today"
+            ],
+            "response": "To check today's attendance, click Today Attendance on the left."
+        },
+        {
+            "category": "previous_attendance",
+            "keywords": [
+                "previous attendance",
+                "old attendance",
+                "past attendance",
+                "attendance history",
+                "check attendance date"
+            ],
+            "response": "Go to Today Attendance and click the calendar icon to check attendance for a previous date."
+        },
+        {
+            "category": "subject_attendance",
+            "keywords": [
+                "subject attendance",
+                "attendance by subject",
+                "subject percentage",
+                "low percentage"
+            ],
+            "response": "Check the safe percentage and the low percentage of each subject to improve your attendance percentage."
+        },
+        {
+            "category": "profile",
+            "keywords": [
+                "profile",
+                "my profile",
+                "profile details",
+                "classes attended"
+            ],
+            "response": "The Profile page shows your details and the number of classes you attended."
+        },
+        {
+            "category": "attendance_percentage",
+            "keywords": [
+                "attendance percentage",
+                "calculate attendance",
+                "attendance calculation",
+                "attended hours",
+                "absent hours"
+            ],
+            "response": "Total hours in the month: 184. Attended hours = Total hours in the month - Absent hours. Attendance percentage = (Attended hours / Total hours) * 100."
+},
+{
+    "category": "attendance_report",
+            "keywords": [
+                "attendance report",
+                "monthly report",
+                "download report",
+                "report generation"
+            ],
+            "response": "The attendance report is generated only at the end of each month."
+        },
+        {
+            "category": "contact_information",
+            "keywords": [
+                "more information",
+                "contact",
+                "help",
+                "support",
+                "who should i contact"
+            ],
+            "response": "For more information, contact your Faculty, Class Representative, or Admin."
+        },
+        {
+            "category": "forgot_password",
+            "keywords": [
+                "forgot password",
+                "reset password",
+                "password reset",
+                "otp",
+                "forgot my password"
+            ],
+            "response": "To reset your password, click Forgot Password, enter your registered email ID, and an OTP will be sent to that email ID."
+        },
+        {
+            "category": "face_recognition_problem",
+            "keywords": [
+                "face not detected",
+                "face recognition problem",
+                "face detection issue",
+                "camera cannot detect face"
+            ],
+            "response": "If your face is not detected, make sure your face is clearly visible, keep your face inside the oval, and use good lighting. If the issue continues, contact your Admin for more information."
+        },
+        {
+            "category": "wrong_attendance",
+            "keywords": [
+                "wrong attendance",
+                "incorrect attendance",
+                "attendance mistake",
+                "attendance marked wrong"
+            ],
+            "response": "If your attendance is wrong, ask your Representative to change it through manual attendance."
+        },
+        {
+            "category": "safe_percentage",
+            "keywords": [
+                "safe percentage",
+                "minimum attendance",
+                "required attendance",
+                "75 percent"
+            ],
+            "response": "The safe attendance percentage is 75%."
+        },
+        {
+            "category": "timetable",
+            "keywords": [
+                "timetable",
+                "time table",
+                "class schedule",
+                "today timetable"
+            ],
+            "response": "The timetable can be viewed on the Today Attendance page."
+        },
+        {
+            "category": "faculty_features",
+            "keywords": [
+                "faculty",
+                "teacher",
+                "faculty features",
+                "what can faculty do"
+            ],
+            "response": "Faculty can mark manual attendance and download attendance reports."
+        },
+        {
+            "category": "admin_features",
+            "keywords": [
+                "admin",
+                "administrator",
+                "admin features",
+                "what can admin do"
+            ],
+            "response": "Admin can access data of any user, add, view, and delete students and timetables, handle registered faces, and train the model."
+        },
+        {
+            "category": "technical_issue",
+            "keywords": [
+                "technical issue",
+                "website error",
+                "website not working",
+                "website problem",
+                "page not loading",
+                "error"
+            ],
+            "response": "If there is an error on the website, reload the website. If the issue continues, contact the Admin."
+        },
+        {
+            "category": "fallback",
+            "keywords": [],
+            "response": "Sorry, I could not find information about that. Please try asking in another way, or contact your Faculty, Class Representative, or Admin."
+        }
+    ]
+}
