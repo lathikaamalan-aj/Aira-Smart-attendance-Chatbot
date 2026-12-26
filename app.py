@@ -6,12 +6,12 @@ from datetime import datetime
 
 import streamlit as st
 import streamlit.components.v1 as components
-from PIL import Image
 from google import genai
 from google.genai import types
 
+from mydata import login_box, my_answer
+
 # ───────────────────────── CONFIG (edit here) ─────────────────────────
-API_KEY = "xyz"                          # <-- paste your Gemini API key here
 MODEL = "gemini-3.6-flash"
 FALLBACK_MODEL = "gemini-2.5-flash-lite"  # used automatically if MODEL is busy / out of quota
 KB_PATH = "information.json"             # keep this file next to chat.py
@@ -24,11 +24,12 @@ st.set_page_config(page_title="Aira | Smart Attendance", page_icon=LOGO_PATH, la
 # ───────────────────────── Logic (same as before) ─────────────────────────
 @st.cache_resource
 def get_client():
-    return genai.Client(api_key=API_KEY)
+    # key comes from .streamlit/secrets.toml (local) or Streamlit Cloud Secrets
+    return genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 
 def load_kb():
-    with open(KB_PATH) as f:
+    with open(KB_PATH, encoding="utf-8") as f:
         kb = f.read()
     return kb
 
@@ -89,6 +90,15 @@ def switch_to_fallback():
 
 
 def ask_aira(q, retries=3):
+    # personal questions (my attendance / today's class) come from the database
+    try:
+        mine = my_answer(q)
+    except Exception as e:
+        print("MY DATA ERROR:", e)
+        return "Database-la irundhu details edukka mudiyala. Konjam neram kazhichu try pannunga."
+    if mine:
+        return mine
+
     for attempt in range(retries):
         try:
             return st.session_state.chat.send_message(q).text or "Sorry, I could not generate a reply. Please try again."
@@ -106,7 +116,7 @@ def ask_aira(q, retries=3):
                     return ask_aira(q, retries=1)
                 return "Aira has reached today's usage limit. Please try again later."
             if "API key" in err or "API_KEY_INVALID" in err:
-                return "The API key is not valid. Please check the API key in chat.py."
+                return "The API key is not valid. Please check the API key in Secrets."
             return f"Sorry, something went wrong. Please try again.\n\n`{e}`"
     return "Aira is very busy right now. Please try again in a few minutes."
 # ─────────────────────────────────────────────────────────────────────────
@@ -168,9 +178,11 @@ def scroll_to_bottom():
     )
 
 
+# header is left visible so the sidebar (student login) can always be opened
 CSS = """
 <style>
-#MainMenu, footer, header {visibility: hidden;}
+#MainMenu, footer {visibility: hidden;}
+header {background: transparent !important;}
 .stApp {background: linear-gradient(180deg, #f5f7fc 0%, #e8ecf6 100%);}
 .block-container {max-width: 820px; padding-top: 1.5rem; padding-bottom: 7rem;}
 
@@ -272,6 +284,8 @@ def chat_page():
             for k in ("chat", "messages", "pending", "model"):
                 st.session_state.pop(k, None)
             st.rerun()
+
+    login_box()  # student login in the sidebar
 
     st.markdown(
         f"""<div class="chat-header">
